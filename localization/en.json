@@ -1,0 +1,6 @@
+{
+  "manifest.name": "AccessoryStack",
+  "manifest.description": "Equip duplicate accessories in functional and vanity slots and stack their effects.",
+  "config.Enabled.label": "Enabled",
+  "config.Enabled.description": "Allow duplicate accessories and apply vanity accessory effects."
+}

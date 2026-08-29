@@ -1,0 +1,6 @@
+{
+  "manifest.name": "飾品疊加",
+  "manifest.description": "允許在功能飾品欄和時裝飾品欄同時裝備相同飾品，並疊加其效果。",
+  "config.Enabled.label": "啟用",
+  "config.Enabled.description": "允許重複裝備飾品，並套用時裝飾品的功能效果。"
+}

@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>AccessoryStack</AssemblyName>
+    <RootNamespace>AccessoryStack</RootNamespace>
+    <OutputType>Library</OutputType>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>build\plugins\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <TerrariaModderRoot Condition="'$(TerrariaModderRoot)' == ''">..\terraria-modder</TerrariaModderRoot>
+    <TerrariaRoot Condition="'$(TerrariaRoot)' == ''">$(TerrariaModderRoot)\Terraria</TerrariaRoot>
+    <HarmonyPath Condition="'$(HarmonyPath)' == ''">$(TerrariaModderRoot)\build\core\0Harmony.dll</HarmonyPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(TerrariaModderRoot)\src\Core\TerrariaModder.Core.csproj" AdditionalProperties="TerrariaRoot=$(TerrariaRoot)">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Terraria">
+      <HintPath>$(TerrariaRoot)\Terraria.exe</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="bin\**" />
+    <Compile Remove="obj\**" />
+    <Compile Remove="tests\**" />
+    <Compile Remove="_*.decompiled.cs" />
+    <AccessoryStackLocalization Include="localization\*.json" />
+  </ItemGroup>
+
+  <Target Name="PackageAccessoryStack" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
+    <MakeDir Directories="build\package\accessory-stack" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="build\package\accessory-stack" />
+    <Copy SourceFiles="manifest.json;README.md;LICENSE" DestinationFolder="build\package\accessory-stack" />
+    <MakeDir Directories="build\package\accessory-stack\localization" />
+    <Copy SourceFiles="@(AccessoryStackLocalization)" DestinationFolder="build\package\accessory-stack\localization" />
+  </Target>
+</Project>

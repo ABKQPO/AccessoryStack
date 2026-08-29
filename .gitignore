@@ -1,0 +1,27 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+build/
+tests/bin/
+tests/obj/
+TestResults/
+
+# Local Terraria/runtime and decompilation artifacts
+_*.decompiled.cs
+terraria.il
+terraria.res
+*.pdb
+*.log
+*.tmp
+
+# IDE/user files
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+*.nupkg
+
+# Local mod configuration
+config/
+docs/superpowers/

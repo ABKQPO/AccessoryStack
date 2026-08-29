@@ -1,0 +1,6 @@
+{
+  "manifest.name": "AccessoryStack",
+  "manifest.description": "通常アクセサリースロットと見た目用スロットに同じアクセサリーを装備し、効果を重ねます。",
+  "config.Enabled.label": "有効",
+  "config.Enabled.description": "同じアクセサリーの装備と、見た目用アクセサリーの効果を有効にします。"
+}

@@ -1,0 +1,6 @@
+{
+  "manifest.name": "配饰叠加",
+  "manifest.description": "允许在功能配饰栏和时装配饰栏同时装备相同配饰，并叠加其效果。",
+  "config.Enabled.label": "启用",
+  "config.Enabled.description": "允许重复装备配饰，并应用时装配饰的功能效果。"
+}
