@@ -1,6 +1,6 @@
 # AccessoryStack
 
-AccessoryStack lets you equip identical accessories in Terraria's functional accessory slots and vanity accessory slots at the same time. Each equipped copy is processed through Terraria's normal accessory routines, so compatible effects can stack naturally.
+AccessoryStack lets you equip identical accessories in Terraria's functional accessory slots and vanity accessory slots at the same time. Each equipped copy is processed through Terraria's normal accessory routines, so compatible effects can stack naturally. Version 1.1.0 also preserves duplicate functional accessories when a player is loaded again.
 
 The mod changes duplicate validation only for accessories. Existing wing restrictions and accessory incompatibility groups remain active, while armor, dyes, pets, mounts, and other equipment keep vanilla behavior.
 
@@ -12,7 +12,7 @@ Open TerrariaModder's F6 Mod Menu and toggle **Enabled**. Changes apply immediat
 
 Install [TerrariaModder](https://www.nexusmods.com/terraria/mods/135) first. Copy the `accessory-stack` folder into `Terraria/TerrariaModder/mods/`, confirm it contains `AccessoryStack.dll` and `manifest.json`, then launch Terraria through TerrariaModder or TerrariaInjector.
 
-For multiplayer, install the mod on each client that should use duplicate accessories. The mod is client-side and does not modify Terraria's network protocol or server-side anti-cheat rules.
+For multiplayer, install the same mod folder on every participating client and on the dedicated server. The server copy is required because vanilla Terraria removes duplicate functional accessories during player-file loading; a client-only copy cannot prevent the server from discarding or synchronizing them away. The mod does not modify Terraria's network protocol.
 
 ## Compatibility
 

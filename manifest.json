@@ -1,7 +1,7 @@
 {
   "id": "accessory-stack",
   "name": "AccessoryStack",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "ABKQPO",
   "description": "Equip duplicate accessories in functional and vanity slots and stack their effects.",
   "entry_dll": "AccessoryStack.dll",

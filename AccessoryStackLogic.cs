@@ -21,5 +21,10 @@ namespace AccessoryStack
         {
             return accessory && firstType > 0 && firstType == secondType;
         }
+
+        public static bool ShouldBypassDuplicateCleanup(bool enabled)
+        {
+            return enabled;
+        }
     }
 }

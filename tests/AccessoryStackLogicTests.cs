@@ -27,6 +27,10 @@ static class AccessoryStackLogicTests
         Assert(AccessoryStackLogic.AllowExactDuplicate(true, 10, 10), "same accessory should be allowed");
         Assert(!AccessoryStackLogic.AllowExactDuplicate(false, 10, 10), "non-accessories must use vanilla duplicate rules");
         Assert(!AccessoryStackLogic.AllowExactDuplicate(true, 10, 11), "different item types are not exact duplicates");
+        Assert(AccessoryStackLogic.ShouldBypassDuplicateCleanup(true),
+            "enabled AccessoryStack must preserve duplicate accessories during player load");
+        Assert(!AccessoryStackLogic.ShouldBypassDuplicateCleanup(false),
+            "disabled AccessoryStack must keep vanilla duplicate cleanup");
         Console.WriteLine($"AccessoryStack logic tests passed: {_passed}");
         return 0;
     }

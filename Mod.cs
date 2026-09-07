@@ -31,7 +31,7 @@ namespace AccessoryStack
 
         public string Id => "accessory-stack";
         public string Name => "AccessoryStack";
-        public string Version => "1.0.0";
+        public string Version => "1.1.0";
 
         public void Initialize(ModContext context)
         {
@@ -44,7 +44,7 @@ namespace AccessoryStack
 
         public void OnContentReady(ModContext context)
         {
-            if (_context == null || _context.IsServer || _harmony != null)
+            if (_context == null || _harmony != null)
                 return;
 
             ApplyPatches();
@@ -57,8 +57,7 @@ namespace AccessoryStack
                 Type itemSlotType = typeof(Main).Assembly.GetType("Terraria.UI.ItemSlot");
                 if (itemSlotType == null)
                 {
-                    _log.Warn("AccessoryStack: Terraria.UI.ItemSlot was not found; duplicate validation remains vanilla.");
-                    return;
+                    _log.Warn("AccessoryStack: Terraria.UI.ItemSlot was not found; UI duplicate validation remains vanilla.");
                 }
 
                 _grantPrefixBenefits = CreateDelegate<Action<Player, Item>>(
@@ -70,14 +69,28 @@ namespace AccessoryStack
 
                 _harmony = new Harmony(HarmonyId);
                 int patches = 0;
-                patches += Patch(itemSlotType, "HasSameItemInSlot",
-                    new[] { typeof(Item), typeof(ArraySegment<Item>) }, nameof(HasSameItemInSlotPrefix));
-                patches += Patch(itemSlotType, "CanEquipBothAccessories",
-                    new[] { typeof(Item), typeof(Item), typeof(bool) }, nameof(CanEquipBothAccessoriesPrefix));
-                patches += Patch(typeof(Player), "UpdateEquips",
-                    new[] { typeof(int) }, nameof(UpdateEquipsPostfix));
+                if (itemSlotType != null)
+                {
+                    patches += Patch(itemSlotType, "HasSameItemInSlot",
+                        new[] { typeof(Item), typeof(ArraySegment<Item>) }, nameof(HasSameItemInSlotPrefix));
+                    patches += Patch(itemSlotType, "CanEquipBothAccessories",
+                        new[] { typeof(Item), typeof(Item), typeof(bool) }, nameof(CanEquipBothAccessoriesPrefix));
+                }
 
-                _log.Info($"AccessoryStack: applied {patches}/3 patches. Vanity effect methods: " +
+                // Terraria calls this during LoadPlayer and EquipmentLoadout.FixLoadedData.
+                // Skipping it while enabled is what makes duplicate accessories persistent.
+                patches += Patch(typeof(Player), "FixLoadedData_EliminiateDuplicateAccessories",
+                    new[] { typeof(Item[]) }, nameof(FixLoadedDataDuplicateAccessoriesPrefix));
+
+                // Vanity effects are a client-side concern; dedicated servers may not expose
+                // the same UI/equipment surface and should only retain the load-time fix.
+                if (_context == null || !_context.IsServer)
+                {
+                    patches += Patch(typeof(Player), "UpdateEquips",
+                        new[] { typeof(int) }, nameof(UpdateEquipsPostfix));
+                }
+
+                _log.Info($"AccessoryStack: applied {patches} patches (load cleanup included). Vanity effect methods: " +
                     $"prefix={_grantPrefixBenefits != null}, armor={_grantArmorBenefits != null}, functional={_applyEquipFunctional != null}.");
             }
             catch (Exception ex)
@@ -172,6 +185,11 @@ namespace AccessoryStack
             }
 
             return true;
+        }
+
+        private static bool FixLoadedDataDuplicateAccessoriesPrefix(Item[] armorArray)
+        {
+            return !AccessoryStackLogic.ShouldBypassDuplicateCleanup(IsEnabled());
         }
 
         private static void UpdateEquipsPostfix(Player __instance, int i)
